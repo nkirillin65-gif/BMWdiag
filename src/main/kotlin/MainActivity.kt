@@ -1,13 +1,7 @@
 package com.bmwdiag.app
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothSocket
@@ -22,7 +16,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +29,7 @@ import java.io.OutputStream
 import java.util.UUID
 
 private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
+private typealias FW = androidx.compose.ui.text.font.FontWeight
 
 class MainActivity : ComponentActivity() {
 
@@ -148,7 +144,7 @@ fun BmwDiagApp(activity: MainActivity) {
         Column(
             Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())
         ) {
-            Text("BMW Diag", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            Text("BMW Diag", fontSize = 28.sp, fontWeight = FW.Bold)
             Spacer(Modifier.height(8.dp))
             Button(onClick = { activity.requestPermissions() }, modifier = Modifier.fillMaxWidth()) {
                 Text("Выдать разрешения")
@@ -187,20 +183,20 @@ fun BmwDiagApp(activity: MainActivity) {
         Column(
             Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())
         ) {
-            Text(deviceName, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(deviceName, fontSize = 24.sp, fontWeight = FW.Bold)
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(rpm?.toString() ?: "—", fontSize = 48.sp, fontWeight = FontWeight.Bold)
+                Text(rpm?.toString() ?: "—", fontSize = 48.sp, fontWeight = FW.Bold)
                 Spacer(Modifier.width(8.dp))
                 Text("об/мин")
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(speed?.toString() ?: "—", fontSize = 48.sp, fontWeight = FontWeight.Bold)
+                Text(speed?.toString() ?: "—", fontSize = 48.sp, fontWeight = FW.Bold)
                 Spacer(Modifier.width(8.dp))
                 Text("км/ч")
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(coolant?.toString() ?: "—", fontSize = 48.sp, fontWeight = FontWeight.Bold)
+                Text(coolant?.toString() ?: "—", fontSize = 48.sp, fontWeight = FW.Bold)
                 Spacer(Modifier.width(8.dp))
                 Text("°C антифриз")
             }
@@ -212,7 +208,6 @@ fun BmwDiagApp(activity: MainActivity) {
             Text("Ответ модуля 03: $dtcText", fontSize = 14.sp)
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = {
-                pollingStopped()
                 scope.launch(Dispatchers.IO) { conn?.close() }
                 conn = null
                 screen = "list"
@@ -221,5 +216,3 @@ fun BmwDiagApp(activity: MainActivity) {
         }
     }
 }
-
-private fun pollingStopped() {}
